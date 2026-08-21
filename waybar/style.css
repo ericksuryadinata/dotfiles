@@ -1,0 +1,23 @@
+* {
+  font-family: "Ubuntu", sans-serif;
+  font-size: 13px;
+  border: none;
+}
+window#waybar {
+  background: rgba(20, 20, 25, 0.92);
+  color: #e6e6e6;
+}
+#workspaces button {
+  padding: 0 10px;
+  color: #888;
+  background: transparent;
+}
+#workspaces button.active {
+  color: #ffffff;
+  background: #3b4252;
+}
+#clock, #battery, #network, #pulseaudio, #backlight, #tray {
+  padding: 0 10px;
+}
+#battery.warning  { color: #e5c07b; }
+#battery.critical { color: #e06c75; }
