@@ -21,3 +21,11 @@ window#waybar {
 }
 #battery.warning  { color: #e5c07b; }
 #battery.critical { color: #e06c75; }
+#custom-power {
+  font-size: 16px;
+  padding: 7px 14px 0 14px;
+  color: #e06c75;
+}
+#custom-power:hover {
+  background: #3b4252;
+}
