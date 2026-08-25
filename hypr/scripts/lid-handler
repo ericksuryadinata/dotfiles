@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -uo pipefail
+EDP="eDP-1, 2560x1600@165.02, 160x1080, 1.6"
+case "$1" in
+  close)
+    n=$(hyprctl monitors -j | jq '[.[] | select(.name != "eDP-1")] | length' 2>/dev/null)
+    [ "${n:-0}" -gt 0 ] 2>/dev/null && hyprctl keyword monitor "eDP-1, disable"
+    ;;
+  open) hyprctl keyword monitor "$EDP" ;;
+  resume)
+    state=$(cat /proc/acpi/button/lid/*/state 2>/dev/null | awk '{print $2}')
+    [ "$state" = "closed" ] && exec "$0" close
+    exec "$0" open
+    ;;
+esac

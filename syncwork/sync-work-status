@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+STATE="$HOME/.local/state/rclone"
+st=$(cat "$STATE/work.status" 2>/dev/null)
+
+if pgrep -f "rclone bisync Work:" >/dev/null; then
+  echo '{"text":"󰅢","tooltip":"Sinkron sedang jalan","class":"syncing"}'
+  exit 0
+fi
+
+if [ -z "$st" ]; then
+  echo '{"text":"󰅢","tooltip":"Belum pernah sinkron","class":"unknown"}'
+  exit 0
+fi
+
+last=$(date -d "@$(stat -c %Y "$STATE/work.status")" '+%H:%M')
+
+case "$st" in
+  0)       echo "{\"text\":\"󰄬\",\"tooltip\":\"Sinkron terakhir $last\",\"class\":\"ok\"}" ;;
+  offline) echo "{\"text\":\"󰅤\",\"tooltip\":\"Offline — dilewati $last\",\"class\":\"unknown\"}" ;;
+  *)       echo "{\"text\":\"󰀦\",\"tooltip\":\"Gagal (kode $st) $last\",\"class\":\"error\"}" ;;
+esac

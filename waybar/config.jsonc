@@ -5,11 +5,17 @@
   "spacing": 10,
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["pulseaudio", "backlight", "battery", "network", "tray", "custom/power"],
+  "modules-right": ["custom/syncwork", "pulseaudio", "backlight", "battery", "network", "tray", "custom/power"],
 
   "hyprland/workspaces": { "format": "{id}", "on-click": "activate" },
   "hyprland/window": { "max-length": 60, "separate-outputs": true },
   "clock": { "format": "{:%a %d %b  %H:%M}", "tooltip-format": "<tt>{calendar}</tt>" },
+  "custom/syncwork": {
+    "exec": "~/.local/bin/sync-work-status",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "kitty --title 'Sinkron Work' -e ~/.local/bin/sync-work-watch"
+  },
   "pulseaudio": {
     "format": "VOL {volume}%",
     "format-muted": "MUTE",

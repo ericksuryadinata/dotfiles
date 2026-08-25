@@ -1,0 +1,7 @@
+[Unit]
+Description=Sinkron folder Work ke Google Drive
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sync-work

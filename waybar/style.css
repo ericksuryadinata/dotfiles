@@ -3,29 +3,62 @@
   font-size: 13px;
   border: none;
 }
+
 window#waybar {
   background: rgba(20, 20, 25, 0.92);
   color: #e6e6e6;
 }
+
 #workspaces button {
   padding: 0 10px;
   color: #888;
   background: transparent;
 }
+
 #workspaces button.active {
   color: #ffffff;
   background: #3b4252;
 }
-#clock, #battery, #network, #pulseaudio, #backlight, #tray {
+
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#backlight,
+#tray {
   padding: 0 10px;
 }
-#battery.warning  { color: #e5c07b; }
-#battery.critical { color: #e06c75; }
-#custom-power {
-  font-size: 16px;
-  padding: 7px 14px 0 14px;
+
+#battery.warning {
+  color: #e5c07b;
+}
+
+#battery.critical {
   color: #e06c75;
 }
+
+#custom-power {
+  font-size: 16px;
+  padding: 0 14px;
+  color: #e06c75;
+}
+
 #custom-power:hover {
   background: #3b4252;
+}
+
+#custom-syncwork.syncing {
+  color: #f9e2af;
+}
+
+#custom-syncwork.ok {
+  color: #a6e3a1;
+}
+
+#custom-syncwork.error {
+  color: #f38ba8;
+}
+
+#custom-syncwork.unknown {
+  color: #6c7086;
 }

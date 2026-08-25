@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+REMOTE="Work:"
+LOCAL="$HOME/Work"
+STATE="$HOME/.local/state/rclone"
+LOG="$STATE/work.log"
+STATUS="$STATE/work.status"
+RESYNC_MARKER="$STATE/work.resynced"
+
+mkdir -p "$STATE" "$LOCAL"
+
+exec 9>"$STATE/work.lock"
+flock -n 9 || exit 0
+
+if ! rclone lsd "$REMOTE" --max-depth 1 >/dev/null 2>&1; then
+  echo "offline" > "$STATUS"
+  exit 0
+fi
+
+[ -f "$LOG" ] && mv "$LOG" "$STATE/work.log.1"
+
+extra_flags=()
+[ -f "$RESYNC_MARKER" ] || extra_flags+=(--resync)
+
+rclone bisync "$REMOTE" "$LOCAL" \
+  --drive-skip-gdocs \
+  --conflict-resolve newer \
+  --conflict-loser pathname \
+  --max-delete 20 \
+  --resilient \
+  --recover \
+  --transfers 8 \
+  --tpslimit 8 \
+  "${extra_flags[@]}" \
+  --log-file "$LOG" --log-level INFO --stats 5s
+
+rc=$?
+echo "$rc" > "$STATUS"
+[ "$rc" -eq 0 ] && touch "$RESYNC_MARKER"
+exit $rc
